@@ -53,7 +53,6 @@ $date = $stmt->fetch(PDO::FETCH_ASSOC);
             <p class="subtitle">Rejoignez notre espace membre</p>
 
             <form method="POST" action="modifier.php">
-
                 <div class="form-group">
                     <label>Nom complet</label>
                     <input type="text" name="full_name" value=<?= htmlspecialchars($res['full_name']) ?>
@@ -107,13 +106,18 @@ $date = $stmt->fetch(PDO::FETCH_ASSOC);
                     <input type="text" value="<?= htmlspecialchars($date['date_connexion'] ?? 'Aucune connexion') ?>"
                         readonly>
                 </div>
-                <div class="btn">
-                <button type="submit">Modifier</button>
-                <form method="POST" action='supprimer.php'>
-                    <button return onsubmit="confirm(voulez vous suprimmer le compte?)" type="submit">supprimer</button>
-                </form>
-                </div>
+                <button type="submit" name="action" value="modifier">Modifier</button>
             </form>
+  <form method="POST" action="supprimer.php"
+      onsubmit="return confirm('Voulez-vous supprimer votre compte ?')">
+
+    <button class="btn" type="submit" name="action" value="supprimer">
+        Supprimer
+    </button>
+
+</form>
+        
+
 
 
 

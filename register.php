@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($stmt->execute()) {
             $message = 'La création est réussie !';
         }
+        header('location:login.php');
     }
 }
 ?>
